@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+</head>
+<body>
+    <h1>My Tasks</h1>
+
+    <form method="POST" action="/add/">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Enter new task" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {% if task.completed %}
+                    <strike>{{ task.title }}</strike>
+                {% else %}
+                    {{ task.title }}
+                    <a href="/complete/{{ task.id }}/">✅</a>
+                {% endif %}
+                <a href="/delete/{{ task.id }}/">❌</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
